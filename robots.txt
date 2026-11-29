@@ -1,0 +1,6 @@
+User-Agent: *
+Allow: /
+Disallow: /favorites
+
+Host: https://numivexa.vercel.app
+Sitemap: https://numivexa.vercel.app/sitemap.xml

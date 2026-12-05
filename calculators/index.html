@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>All Calculators | Numivexa</title>
+  <meta name="description" content="Browse all free Numivexa calculators.">
+  <link rel="canonical" href="https://numivexa.vercel.app/calculators/">
+  <style>
+    :root{color-scheme:dark;--page:#050816;--panel:#0c1222;--line:#202b40;--text:#f3f6fb;--muted:#9aa8bd;--accent:#818cf8}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 75% 0,rgba(99,102,241,.14),transparent 30rem),var(--page);color:var(--text);font:16px/1.5 "Segoe UI",system-ui,sans-serif}.wrap{width:min(1120px,calc(100% - 2rem));margin:auto}.header{border-bottom:1px solid var(--line)}.header .wrap{height:72px;display:flex;align-items:center;justify-content:space-between}.logo{color:var(--text);font-weight:900;text-decoration:none}.logo strong{color:var(--accent)}nav a{color:var(--muted);text-decoration:none}main{min-height:70vh;padding:48px 0 80px}h1{margin:0;font-size:clamp(2.5rem,7vw,4.5rem);letter-spacing:-.05em}.sub{color:var(--muted);margin:10px 0 28px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;padding:0;list-style:none}.grid a{display:block;min-height:90px;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font-weight:700;text-decoration:none}.grid a:hover{border-color:var(--accent)}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header class="header"><div class="wrap"><a class="logo" href="/">Numi<strong>vexa</strong></a><nav><a href="/">Home</a></nav></div></header>
+  <main class="wrap"><h1>All Calculators</h1><p class="sub">Browse all free Numivexa calculators.</p><ul class="grid" id="list"><li>Loading calculators…</li></ul></main>
+  <script>
+    fetch('/sitemap.xml').then(r=>r.text()).then(text=>{
+      const xml=new DOMParser().parseFromString(text,'application/xml');
+      const links=[...xml.querySelectorAll('url')].map(u=>u.querySelector('loc')?.textContent||'').filter(u=>u.includes('/calculators/'));
+      const list=document.getElementById('list'); list.innerHTML='';
+      links.forEach(url=>{
+        const slug=new URL(url).pathname.split('/').filter(Boolean).pop();
+        const title=slug.replace(/-calculator$|-converter$/,'').split('-').map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(' ');
+        const li=document.createElement('li'); const a=document.createElement('a');
+        a.href='/'+slug+'/'; a.textContent=title+(slug.endsWith('converter')?' Converter':' Calculator'); li.appendChild(a); list.appendChild(li);
+      });
+    }).catch(()=>{document.getElementById('list').textContent='Unable to load calculator list.'});
+  </script>
+</body>
+</html>
